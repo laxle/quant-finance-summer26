@@ -187,7 +187,7 @@ def plot_error_convergence(trial_sizes, mean_errors, max_errors):
     plt.close()
 
 def run_dice_roll():
-    rng = np.random.default_rng()
+    rng = np.random.default_rng(42) #for reproducible experiments
 
     mean_errors = []
     max_errors = []
@@ -212,5 +212,3 @@ def run_dice_roll():
 
 if __name__ == "__main__":
     run_dice_roll()
-
-print(f"All graphs saved to: {RESULTS_DIR}")

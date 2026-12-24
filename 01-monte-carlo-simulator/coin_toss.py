@@ -1,4 +1,3 @@
-
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
@@ -7,7 +6,6 @@ theoretical_probability = 0.5
 trial_sizes = [1000, 10000, 100000]
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
-
 
 def simulate_coin_toss(n, rng):
     # gen random coin tosses
@@ -52,7 +50,6 @@ def simulate_coin_toss(n, rng):
         "cumulative_probability_tails": cumulative_probability_tails
     }
 
-
 def print_results(results):
     print(f"number of trials: {results['n']}")
     print(f"heads: {results['heads']}")
@@ -63,7 +60,6 @@ def print_results(results):
     print(f"absolute error (heads): {results['error_heads']:.5f}")
     print(f"absolute error (tails): {results['error_tails']:.5f}")
     print("-" * 40)
-
 
 def plot_results(results):
     RESULTS_DIR.mkdir(exist_ok=True)
@@ -80,7 +76,7 @@ def plot_results(results):
     plt.plot(
         results["trial_numbers"],
         results["cumulative_probability_tails"],
-        label="simulated tails",
+        label="simulated tails",        
         color="#ffbccd"
     )
 
@@ -109,7 +105,6 @@ def plot_results(results):
 
     plt.close()
 
-
 def run_coin_toss():
     rng = np.random.default_rng()
 
@@ -120,7 +115,6 @@ def run_coin_toss():
         plot_results(results)
 
     print(f"All graphs saved to: {RESULTS_DIR}")
-
 
 if __name__ == "__main__":
     run_coin_toss()
